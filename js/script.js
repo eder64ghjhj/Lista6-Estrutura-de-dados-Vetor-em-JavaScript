@@ -1,422 +1,220 @@
-const botao01 = document.querySelector("#botao01")
-const botao02 = document.querySelector("#botao02")
-const botao03 = document.querySelector("#botao03")
-const botao04 = document.querySelector("#botao04")
-const botao05 = document.querySelector("#botao05")
-const botao06 = document.querySelector("#botao06")
-const botao07 = document.querySelector("#botao07")
-const botao08 = document.querySelector("#botao08")
-const botao09 = document.querySelector("#botao09")
-const botao10 = document.querySelector("#botao10")
-const botao11 = document.querySelector("#botao11")
-const botao12 = document.querySelector("#botao12")
-const botao13 = document.querySelector("#botao13")
-const botao14 = document.querySelector("#botao14")
-const botao15 = document.querySelector("#botao15")
-const res = document.querySelector('.res')
+const btnEx01 = document.querySelector("#ex01")
+const btnEx02 = document.querySelector("#ex02")
+const btnEx03 = document.querySelector("#ex03")
+const btnEx04 = document.querySelector("#ex04")
+const btnEx05 = document.querySelector("#ex05")
+const btnEx06 = document.querySelector("#ex06")
+const btnEx07 = document.querySelector("#ex07")
+const btnEx08 = document.querySelector("#ex08")
+const btnEx09 = document.querySelector("#ex09")
+const btnEx10 = document.querySelector("#ex10")
+const btnEx11 = document.querySelector("#ex11")
+const btnEx12 = document.querySelector("#ex12")
+const btnEx13 = document.querySelector("#ex13")
+const btnEx14 = document.querySelector("#ex14")
+const btnEx15 = document.querySelector("#ex15")
 
-function limparDiv() {
-    res.innerHTML = ""
+function ex01() {
+    let nums = [];
+
+    for (let i = 0; i < 5; i++) {
+        nums.push(Number(prompt("Digite um número:")));
+    }
+
+    console.log(nums.reverse());
+
 }
+btnEx01.addEventListener('click', ex01)
 
-const exercicio01 = botao01.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Faça um programa que leia 5 números inteiros e exiba-os na ordem inversa em que foram digitados. */
-
-    let numeros = []
-    let numeroInverso = []
-    const totalNumeros = 5
-
-    for (let i = 1; i <= 5; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i}° número: `))
-        numeros.push(numero)
-
-    }
-
-    for (let a = (totalNumeros - 1); a >= 0; a--) {
-        numeroInverso.push(numeros[a])
-    }
-
-    res.innerHTML = `Sua ordem inversa é ${numeroInverso}`
-})
-
-const exercicio02 = botao02.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Escreva um programa que leia 10 números inteiros e exiba a soma deles. */
-
-    let numeros = []
-    let soma = 0
-
-    for (let i = 1; i <= 10; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i}° número: `))
-        numeros.push(numero)
-    }
-
-    for (let a = 0; a < numeros.length; a++) {
-        soma += numeros[a]
-    }
-
-    res.innerHTML = `A soma dos números é ${soma}`
-})
-
-const exercicio03 = botao03.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Crie um programa que leia 7 números inteiros e exiba a média aritmética dos valores lidos. */
-
-    let numeros = []
-    let soma = 0
-    const totalNumeros = 7
-
-    for (let i = 1; i <= 7; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i}° número: `))
-        numeros.push(numero)
-    }
-
-    for (let a = 0; a < numeros.length; a++) {
-        soma += numeros[a]
-    }
-
-    let media = soma / totalNumeros
-
-    res.innerHTML = `A média aritmética dos números digitados é ${media}`
-})
-
-const exercicio04 = botao04.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Faça um programa que leia 5 números inteiros e exiba quantos deles são pares.*/
-
-    let numeros = []
-    let contadoraPares = 0
-
-    for (let i = 1; i <= 5; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i}° número: `))
-        numeros.push(numero)
-    }
-
-    for (let a = 0; a < numeros.length; a++) {
-        if (numeros[a] % 2 == 0) {
-            contadoraPares++
-        }
-    }
-
-    res.innerHTML = `A quantidade de números pares é ${contadoraPares}`
-})
-
-const exercicio05 = botao05.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Escreva um programa que leia 5 números inteiros e exiba o maior e o menor valor digitado. */
-
-    let numeros = []
-    let contadoraPares = 0
-
-    for (let i = 1; i <= 5; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i}° número: `))
-        numeros.push(numero)
-    }
-
-    let numeroMaior = numeros[0]
-    let numeroMenor = numeros[0]
-
-    for (let a = 0; a < numeros.length; a++) {
-        if (numeros[a] % 2 == 0) {
-            contadoraPares++
-        }
-
-        if (numeroMaior < numeros[a]) {
-            numeroMaior = numeros[a]
-        }
-
-        if (numeroMenor > numeros[a]) {
-            numeroMenor = numeros[a]
-        }
-
-    }
-
-    res.innerHTML = `Número maior é ${numeroMaior} e número menor é ${numeroMenor}`
-})
-
-const exercicio06 = botao06.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Crie um programa que leia 10 números inteiros e exiba-os em ordem crescente. */
-
-    let numeros = []
-
-
-    for (let i = 1; i <= 10; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i}° número: `))
-        numeros.push(numero)
-    }
-
-    for (let a = 0; a < numeros.length; a++) {
-
-        for (let teste = 0; teste < numeros.length; teste++) {
-
-            numeros.sort((a, b) => a - b)
-
-        }
-    }
-
-    res.innerHTML = `Ordem crescente é ${numeros}`
-
-})
-
-const exercicio07 = botao07.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Faça um programa que leia 10 números inteiros e exiba quantos deles são positivos.*/
-
-    let numeros = []
-    let contadoraPositivo = 0
-
+function ex02() {
+    let soma = 0;
 
     for (let i = 0; i < 10; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-
-        if (numeros[i] >= 0) {
-            contadoraPositivo++
-        }
+        soma += Number(prompt("Digite um número:"));
     }
 
-    res.innerHTML = `${contadoraPositivo} são positivos.`
+    console.log("Soma =", soma);
 
-})
+}
+btnEx02.addEventListener('click', ex02)
 
-const exercicio08 = botao08.addEventListener('click', () => {
+function ex03() {
+    let soma = 0;
 
-    limparDiv()
-
-    /* Escreva um programa que leia 5 números inteiros e calcule a média dos valores pares e a média dos valores ímpares.*/
-
-    let numeros = []
-    let contadoraPares = 0
-    let contadoraImpares = 0
-    let somaPares = 0
-    let somaImpares = 0
-
-
-    for (let i = 0; i < 5; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-
-        if (numeros[i] % 2 == 0) {
-            contadoraPares++
-            somaPares += numeros[i]
-        }
-
-        else {
-            contadoraImpares++
-            somaImpares += numeros[i]
-        }
-    }
-
-    let mediaPares = 0
-    let mediaImpares = 0
-
-    if (contadoraPares > 0) {
-        mediaPares = somaPares / contadoraPares
-    }
-
-    if (contadoraImpares > 0) {
-        mediaImpares = somaImpares / contadoraImpares
-    }
-
-    res.innerHTML = `Média números pares é ${mediaPares} e números ímpares é ${mediaImpares}`
-
-})
-
-const exercicio09 = botao09.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Crie um programa que leia 10 números inteiros e exiba a quantidade de números positivos e a quantidade de números negativos.*/
-
-    let numeros = []
-    let contadoraNegativos = 0
-    let contadoraPositivos = 0
-    
-    for (let i = 0; i < 10; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-
-        if (numeros[i] > 0) {
-            contadoraPositivos++
-        }
-
-        if (numeros[i] < 0){
-            contadoraNegativos++
-        }
-    }
-
-    res.innerHTML = `A quantidade de número positivo é ${contadoraPositivos} e número negativos é ${contadoraNegativos}`
-
-})
-
-const exercicio10 = botao10.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Faça um programa que leia 5 números inteiros e verifique se algum deles é igual a zero.*/
-
-    let numeros = []
-    let contadoraIgualZero = 0
-    
-    for (let i = 0; i < 5; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-
-        if (numeros[i]== 0) {
-            contadoraIgualZero++
-        }
-
-    }
-
-    res.innerHTML = `A quantidade de número igual a zero é ${contadoraIgualZero}`
-
-})
-
-const exercicio11 = botao11.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Escreva um programa que leia 10 números inteiros e exiba a soma dos valores positivos e a soma dos valores negativos.*/
-
-    let numeros = []
-    let somaPositivo = 0
-    let somaNegativo = 0
-    
-    for (let i = 0; i < 10; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-
-        if (numeros[i] > 0) {
-            somaPositivo += numeros[i]
-        }
-
-        else if(numeros[i] < 0){
-            somaNegativo += numeros[i]
-        }
-
-    }
-
-    res.innerHTML = `A soma dos números positivos é ${somaPositivo} e números negativos é ${somaNegativo}`
-
-})
-
-const exercicio12 = botao12.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Crie um programa que leia 5 números inteiros e exiba-os em ordem decrescente.*/
-
-    let numeros = []
-    
-    for (let i = 0; i < 5; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-    
-    }
-
-    numeros.sort((a, b) => a - b)
-
-
-    res.innerHTML = `Ordem crescente - ${numeros}`
-
-})
-
-const exercicio13 = botao13.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Faça um programa que leia 10 números inteiros e exiba quantos deles estão no intervalo de 10 a 50. */
-
-    let numeros = []
-    let contadoraNumerosDe10a50 = 0
-    
-    for (let i = 0; i < 10; i++) {
-
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-    
-        if(numeros[i] >= 10 && numeros[i] <= 50){
-
-            contadoraNumerosDe10a50++
-        }
-    }
-
-    res.innerHTML = `Quantidade de números entre 10 a 50 é ${contadoraNumerosDe10a50}`
-
-})
-
-const exercicio14 = botao14.addEventListener('click', () => {
-
-    limparDiv()
-
-    /* Escreva um programa que leia 7 números inteiros e exiba apenas os números pares. */
-
-    let numeros = []
-    let contadoraPares = 0
-    
     for (let i = 0; i < 7; i++) {
+        soma += Number(prompt("Digite um número:"));
+    }
 
-        let numero = parseInt(prompt(`Digite o ${i + 1}° número: `))
-        numeros.push(numero)
-    
-        if(numeros[i] % 2 == 0){
+    console.log("Média =", soma / 7);
 
-            contadoraPares++
+}
+btnEx03.addEventListener('click', ex03)
+
+function ex04() {
+    let pares = 0;
+
+    for (let i = 0; i < 5; i++) {
+        if (Number(prompt("Digite um número:")) % 2 === 0) {
+            pares++;
         }
     }
 
-    res.innerHTML = `Quantidade de números pares é ${contadoraPares}`
+    console.log("Quantidade de pares:", pares);
 
-})
+}
+btnEx04.addEventListener('click', ex04)
 
-const exercicio15 = botao15.addEventListener('click', () => {
+function ex05() {
+    let maior = -Infinity;
+    let menor = Infinity;
 
-    limparDiv()
-
-    /* Crie um programa que leia 5 nomes e exiba-os em ordem alfabética.. */
-
-    let nomes = []
-    
     for (let i = 0; i < 5; i++) {
-
-        let nome = prompt(`Digite o ${i + 1}° nome: `)
-        nomes.push(nome)
-
+        let n = Number(prompt("Digite um número:"));
+        if (n > maior) maior = n;
+        if (n < menor) menor = n;
     }
 
-    nomes.sort()
+    console.log("Maior:", maior);
+    console.log("Menor:", menor);
 
-    res.innerHTML = `Nomes em ordem alfabética é ${nomes}`
+}
+btnEx05.addEventListener('click', ex05)
 
-})
+function ex06() {
+    let nums = [];
 
+    for (let i = 0; i < 10; i++) {
+        nums.push(Number(prompt("Digite um número:")));
+    }
 
+    console.log(nums.sort((a, b) => a - b));
 
+}
+btnEx06.addEventListener('click', ex06)
+
+function ex07() {
+    let positivos = 0;
+
+    for (let i = 0; i < 10; i++) {
+        if (Number(prompt("Digite um número:")) > 0) {
+            positivos++;
+        }
+    }
+
+    console.log("Positivos:", positivos);
+
+}
+btnEx07.addEventListener('click', ex07)
+
+function ex08() {
+    let somaPares = 0, contPares = 0;
+    let somaImpares = 0, contImpares = 0;
+
+    for (let i = 0; i < 5; i++) {
+        let n = Number(prompt("Digite um número:"));
+
+        if (n % 2 === 0) {
+            somaPares += n;
+            contPares++;
+        } else {
+            somaImpares += n;
+            contImpares++;
+        }
+    }
+
+    console.log("Média dos pares:", contPares ? somaPares / contPares : 0);
+    console.log("Média dos ímpares:", contImpares ? somaImpares / contImpares : 0);
+
+}
+btnEx08.addEventListener('click', ex08)
+
+function ex09() {
+    let pos = 0, neg = 0;
+
+    for (let i = 0; i < 10; i++) {
+        let n = Number(prompt("Digite um número:"));
+        if (n > 0) pos++;
+        if (n < 0) neg++;
+    }
+
+    console.log("Positivos:", pos);
+    console.log("Negativos:", neg);
+
+}
+btnEx09.addEventListener('click', ex09)
+
+function ex10() {
+    let temZero = false;
+
+    for (let i = 0; i < 5; i++) {
+        if (Number(prompt("Digite um número:")) === 0) {
+            temZero = true;
+        }
+    }
+
+    console.log(temZero ? "Existe zero" : "Não existe zero");
+
+}
+btnEx10.addEventListener('click', ex10)
+
+function ex11() {
+    let somaPos = 0, somaNeg = 0;
+
+    for (let i = 0; i < 10; i++) {
+        let n = Number(prompt("Digite um número:"));
+
+        if (n > 0) somaPos += n;
+        if (n < 0) somaNeg += n;
+    }
+
+    console.log("Soma dos positivos:", somaPos);
+    console.log("Soma dos negativos:", somaNeg);
+
+}
+btnEx11.addEventListener('click', ex11)
+
+function ex12() {
+    let nums = [];
+
+    for (let i = 0; i < 5; i++) {
+        nums.push(Number(prompt("Digite um número:")));
+    }
+
+    console.log(nums.sort((a, b) => b - a));
+
+}
+btnEx12.addEventListener('click', ex12)
+
+function ex13() {
+    let cont = 0;
+
+    for (let i = 0; i < 10; i++) {
+        let n = Number(prompt("Digite um número:"));
+        if (n >= 10 && n <= 50) cont++;
+    }
+
+    console.log("Quantidade no intervalo 10-50:", cont);
+
+}
+btnEx13.addEventListener('click', ex13)
+
+function ex14() {
+    for (let i = 0; i < 7; i++) {
+        let n = Number(prompt("Digite um número:"));
+        if (n % 2 === 0) console.log(n);
+    }
+
+}
+btnEx14.addEventListener('click', ex14)
+
+function ex15() {
+    let nomes = [];
+
+    for (let i = 0; i < 5; i++) {
+        nomes.push(prompt("Digite um nome:"));
+    }
+
+    console.log(nomes.sort());
+
+}
+btnEx15.addEventListener('click', ex15)

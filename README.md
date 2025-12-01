@@ -1,1 +1,2 @@
-# Lista6-Estrutura-de-dados-Vetor-em-JavaScript
+# Lista-06
+Uma lista de exercícios estrutura de dados vetor
